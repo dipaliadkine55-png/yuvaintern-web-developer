@@ -1,2 +1,2 @@
-# yuvaintern-web-developer
-web developer
+# junior web developer task1
+style with html
