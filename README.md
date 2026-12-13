@@ -1,2 +1,2 @@
-# junior web developer task1
-style with html
+# yuva web dev task 2
+style with css
