@@ -8,7 +8,6 @@
 </head>
 <body>
 
-  <!-- Navigation Header -->
   <header>
     <div class="logo">
       <h2>DevPortfolio</h2>
@@ -18,10 +17,10 @@
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button id="theme-toggle" class="btn" type="button">Light Mode</button>
   </header>
 
   <main class="container">
-    <!-- Hero / About Section -->
     <section id="about" style="margin-bottom: 4rem;">
       <h1>Building Accessible, Responsive Web Experiences</h1>
       <p>
@@ -31,63 +30,57 @@
       <a href="#projects" class="btn">View My Work</a>
     </section>
 
-    <!-- Projects Section -->
     <section id="projects">
       <h2>Featured Projects</h2>
       <p>Responsive web applications built with modern frontend and backend tools.</p>
 
       <div class="projects-grid">
-        <!-- Project Card 1 -->
         <article class="project-card">
           <div>
-            <img src="https://placehold.co/600x400/1e293b/38bdf8?text=E-Commerce+Store" alt="Screenshot of E-Commerce Storefront" />
+            <img src="https://placehold.co/600x400/1e293b/38bdf8?text=E-Commerce+Store" alt="E-Commerce Storefront" />
             <span class="tech-tag">HTML5 • CSS3 • JavaScript</span>
             <h3>Accessible Apparel Storefront</h3>
-            <p>
-              A mobile-first retail storefront designed with WCAG 2.1 contrast standards,
-              semantic landmarks, and responsive product grids.
-            </p>
+            <p>Mobile-first retail storefront designed with WCAG contrast standards and semantic HTML.</p>
           </div>
           <a href="#" class="btn">Live Demo</a>
         </article>
 
-        <!-- Project Card 2 -->
         <article class="project-card">
           <div>
-            <img src="https://placehold.co/600x400/1e293b/38bdf8?text=Recipe+Finder" alt="Screenshot of Recipe Finder App" />
+            <img src="https://placehold.co/600x400/1e293b/38bdf8?text=Recipe+Finder" alt="Recipe Finder App" />
             <span class="tech-tag">React • TypeScript • CSS Grid</span>
             <h3>Searchable Recipe Hub</h3>
-            <p>
-              An interactive recipe discovery app featuring instant ingredient filtering,
-              prep-time tags, and adaptive card layouts.
-            </p>
+            <p>Interactive recipe discovery app featuring instant ingredient filtering and adaptive cards.</p>
           </div>
           <a href="#" class="btn">Live Demo</a>
         </article>
 
-        <!-- Project Card 3 -->
         <article class="project-card">
           <div>
-            <img src="https://placehold.co/600x400/1e293b/38bdf8?text=Task+Tracker" alt="Screenshot of Task Tracker App" />
+            <img src="https://placehold.co/600x400/1e293b/38bdf8?text=Task+Tracker" alt="Task Tracker App" />
             <span class="tech-tag">JavaScript • LocalStorage • Flexbox</span>
             <h3>Persistent Task Manager</h3>
-            <p>
-              A lightweight productivity dashboard with client-side persistence,
-              category filters, and smooth hover transitions.
-            </p>
+            <p>Lightweight productivity dashboard with client-side persistence and smooth hover states.</p>
           </div>
           <a href="#" class="btn">Live Demo</a>
         </article>
       </div>
     </section>
 
-    <!-- Contact Section -->
     <section id="contact" style="margin-top: 4rem;">
       <h2>Get In Touch</h2>
-      <p>Interested in collaborating or reviewing my code? Reach out anytime.</p>
-      <a href="mailto:hello@example.com" class="btn">Send an Email</a>
+      <p>Have a project in mind? Enter your email and message below.</p>
+      <form id="contact-form" class="contact-form" novalidate>
+        <input type="email" id="email-input" placeholder="Enter your email address" aria-label="Email Address" />
+        <span id="email-error" class="error-message" role="alert"></span>
+        <textarea rows="4" placeholder="Your message..." aria-label="Message"></textarea>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
     </section>
   </main>
 
+  <button id="back-to-top" class="btn" type="button">↑ Top</button>
+
+  <script src="script.js"></script>
 </body>
 </html>

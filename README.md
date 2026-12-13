@@ -1,2 +1,2 @@
-# yuva web dev task 2
-style with css
+# yuva web dev task3
+javascript
