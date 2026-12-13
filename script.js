@@ -1,46 +1,69 @@
-// 1. Dark / Light Mode Toggle
-const themeToggleBtn = document.getElementById('theme-toggle');
+// Mobile navigation toggle & accessible form handling
+document.addEventListener("DOMContentLoaded", () => {
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navLinks = document.querySelector(".nav-links");
 
-themeToggleBtn.addEventListener('click', () => {
-  document.body.classList.toggle('light-mode');
-  const isLight = document.body.classList.contains('light-mode');
-  themeToggleBtn.textContent = isLight ? 'Dark Mode' : 'Light Mode';
-});
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+      const nextState = !isExpanded;
+      menuToggle.setAttribute("aria-expanded", String(nextState));
+      navLinks.classList.toggle("is-open", nextState);
+    });
 
-// 2. Contact Form Email Validation
-const contactForm = document.getElementById('contact-form');
-const emailInput = document.getElementById('email-input');
-const emailError = document.getElementById('email-error');
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menuToggle.setAttribute("aria-expanded", "false");
+        navLinks.classList.remove("is-open");
+      });
+    });
 
-contactForm.addEventListener('submit', (event) => {
-  const emailValue = emailInput.value.trim();
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  if (emailValue === '') {
-    event.preventDefault();
-    emailError.textContent = 'Error: Email address cannot be empty.';
-    emailError.style.display = 'block';
-  } else if (!emailPattern.test(emailValue)) {
-    event.preventDefault();
-    emailError.textContent = 'Error: Please enter a valid email address (e.g., name@example.com).';
-    emailError.style.display = 'block';
-  } else {
-    emailError.style.display = 'none';
-    alert('Thank you! Your message has been sent.');
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && navLinks.classList.contains("is-open")) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        navLinks.classList.remove("is-open");
+        menuToggle.focus();
+      }
+    });
   }
-});
 
-// 3. Back to Top Button on Scroll
-const backToTopBtn = document.getElementById('back-to-top');
+  const contactForm = document.getElementById("contact-form");
+  const formStatus = document.getElementById("form-status");
 
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 300) {
-    backToTopBtn.classList.add('show');
-  } else {
-    backToTopBtn.classList.remove('show');
+  if (contactForm && formStatus) {
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const nameInput = document.getElementById("name");
+      const emailInput = document.getElementById("email");
+      const messageInput = document.getElementById("message");
+
+      const nameValue = nameInput ? nameInput.value.trim() : "";
+      const emailValue = emailInput ? emailInput.value.trim() : "";
+      const messageValue = messageInput ? messageInput.value.trim() : "";
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!nameValue) {
+        formStatus.textContent = "Please enter your name.";
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      if (!emailValue || !emailPattern.test(emailValue)) {
+        formStatus.textContent = "Please enter a valid email address.";
+        if (emailInput) emailInput.focus();
+        return;
+      }
+
+      if (!messageValue) {
+        formStatus.textContent = "Please enter a message before sending.";
+        if (messageInput) messageInput.focus();
+        return;
+      }
+
+      formStatus.textContent = `Thank you, ${nameValue}. Your message has been noted for this static demo.`;
+      contactForm.reset();
+    });
   }
-});
-
-backToTopBtn.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
 });

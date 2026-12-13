@@ -1,46 +1,308 @@
-/* Light Mode Theme Overrides */
-body.light-mode {
-  --bg-primary: #f8fafc;
-  --bg-card: #ffffff;
-  --text-main: #0f172a;
+/* CSS Variables & Theme Tokens */
+:root {
+  --bg-page: #ffffff;
+  --bg-surface: #f8fafc;
+  --bg-hero: #0f172a;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
   --text-muted: #475569;
-  --border-color: #cbd5e1;
+  --text-inverse: #ffffff;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --border-color: #e2e8f0;
+  --focus-ring: #f59e0b;
+  --radius: 8px;
+  --container-width: 1100px;
 }
 
-/* Form & Validation Error Styling */
-.contact-form {
-  max-width: 480px;
+/* Base Reset & Typography */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+}
+
+.container {
+  width: min(92%, var(--container-width));
+  margin-inline: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Header & Navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-page);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.navbar {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  width: min(92%, var(--container-width));
+  margin-inline: auto;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.35rem;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.nav-links {
+  display: none;
+  list-style: none;
+  position: absolute;
+  top: 64px;
+  left: 0;
+  right: 0;
+  background-color: var(--bg-page);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 4%;
   flex-direction: column;
+  gap: 0.75rem;
+}
+
+.nav-links.is-open {
+  display: flex;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* Hero Section */
+.hero {
+  background-color: var(--bg-hero);
+  color: var(--text-inverse);
+  padding: 4.5rem 0;
+}
+
+.hero h1 {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  max-width: 60ch;
+  color: #cbd5e1;
+  margin-bottom: 1.75rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.85rem;
 }
 
-.contact-form input,
-.contact-form textarea {
-  padding: 0.75rem;
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
   border-radius: var(--radius);
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-card);
-  color: var(--text-main);
-  font-family: inherit;
-}
-
-.error-message {
-  color: #f87171;
-  font-size: 0.9rem;
   font-weight: 600;
-  display: none;
+  border: 1px solid transparent;
+  cursor: pointer;
 }
 
-/* Back to Top Floating Button */
-#back-to-top {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  display: none;
-  z-index: 100;
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--text-inverse);
 }
 
-#back-to-top.show {
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-inverse);
+  border-color: #94a3b8;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Sections & Cards */
+.section {
+  padding: 4rem 0;
+}
+
+.section-alt {
+  background-color: var(--bg-surface);
+}
+
+.section h2 {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  margin-bottom: 1.25rem;
+}
+
+.section > .container > p {
+  max-width: 65ch;
+  color: var(--text-secondary);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.card {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+}
+
+.card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  color: var(--text-secondary);
+  margin-bottom: 0.9rem;
+}
+
+.tag {
   display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  margin-right: 0.35rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Skills List */
+.skills-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+}
+
+.skills-list li {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  font-weight: 500;
+}
+
+/* Contact Form */
+.contact-form {
+  max-width: 560px;
+  display: grid;
+  gap: 1rem;
+}
+
+.form-group {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.form-group label {
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  border: 1px solid #94a3b8;
+  border-radius: var(--radius);
+}
+
+.form-status {
+  min-height: 1.25rem;
+  font-weight: 500;
+  color: var(--accent-hover);
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--bg-hero);
+  color: #cbd5e1;
+  padding: 1.75rem 0;
+  text-align: center;
+  font-size: 0.92rem;
+}
+
+/* Desktop Breakpoint */
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav-links {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

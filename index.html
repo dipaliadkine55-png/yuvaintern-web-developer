@@ -1,86 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Developer Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio and web project published on GitHub Pages.">
+  <title>Dipali Adkine | Web Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-  <header>
-    <div class="logo">
-      <h2>DevPortfolio</h2>
-    </div>
-    <nav aria-label="Primary Navigation">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary Navigation">
+      <a href="#home" class="logo">Dipali Adkine</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+        &#9776;
+      </button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </nav>
-    <button id="theme-toggle" class="btn" type="button">Light Mode</button>
   </header>
 
-  <main class="container">
-    <section id="about" style="margin-bottom: 4rem;">
-      <h1>Building Accessible, Responsive Web Experiences</h1>
-      <p>
-        Full-stack web developer focused on semantic HTML, modern CSS layouts,
-        and clean JavaScript applications.
-      </p>
-      <a href="#projects" class="btn">View My Work</a>
-    </section>
-
-    <section id="projects">
-      <h2>Featured Projects</h2>
-      <p>Responsive web applications built with modern frontend and backend tools.</p>
-
-      <div class="projects-grid">
-        <article class="project-card">
-          <div>
-            <img src="https://placehold.co/600x400/1e293b/38bdf8?text=E-Commerce+Store" alt="E-Commerce Storefront" />
-            <span class="tech-tag">HTML5 • CSS3 • JavaScript</span>
-            <h3>Accessible Apparel Storefront</h3>
-            <p>Mobile-first retail storefront designed with WCAG contrast standards and semantic HTML.</p>
-          </div>
-          <a href="#" class="btn">Live Demo</a>
-        </article>
-
-        <article class="project-card">
-          <div>
-            <img src="https://placehold.co/600x400/1e293b/38bdf8?text=Recipe+Finder" alt="Recipe Finder App" />
-            <span class="tech-tag">React • TypeScript • CSS Grid</span>
-            <h3>Searchable Recipe Hub</h3>
-            <p>Interactive recipe discovery app featuring instant ingredient filtering and adaptive cards.</p>
-          </div>
-          <a href="#" class="btn">Live Demo</a>
-        </article>
-
-        <article class="project-card">
-          <div>
-            <img src="https://placehold.co/600x400/1e293b/38bdf8?text=Task+Tracker" alt="Task Tracker App" />
-            <span class="tech-tag">JavaScript • LocalStorage • Flexbox</span>
-            <h3>Persistent Task Manager</h3>
-            <p>Lightweight productivity dashboard with client-side persistence and smooth hover states.</p>
-          </div>
-          <a href="#" class="btn">Live Demo</a>
-        </article>
+  <main id="home">
+    <section class="hero">
+      <div class="container">
+        <h1>Frontend &amp; Full-Stack Web Developer</h1>
+        <p>Building accessible, responsive, and fast web experiences with modern HTML5, CSS3, and JavaScript.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+        </div>
       </div>
     </section>
 
-    <section id="contact" style="margin-top: 4rem;">
-      <h2>Get In Touch</h2>
-      <p>Have a project in mind? Enter your email and message below.</p>
-      <form id="contact-form" class="contact-form" novalidate>
-        <input type="email" id="email-input" placeholder="Enter your email address" aria-label="Email Address" />
-        <span id="email-error" class="error-message" role="alert"></span>
-        <textarea rows="4" placeholder="Your message..." aria-label="Message"></textarea>
-        <button type="submit" class="btn">Send Message</button>
-      </form>
+    <section id="about" class="section">
+      <div class="container">
+        <h2>About Me</h2>
+        <p>
+          I focus on semantic HTML5 markup, WCAG accessibility compliance, and mobile-first responsive layouts.
+          This live site demonstrates clean code organization and deployment via GitHub Pages.
+        </p>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <h2>Featured Projects</h2>
+        <div class="project-grid">
+          <article class="card">
+            <h3>Accessible Portfolio Website</h3>
+            <p>Responsive personal website featuring semantic structure, theme support, and keyboard-friendly navigation.</p>
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+          </article>
+          <article class="card">
+            <h3>EdTech Course Portal</h3>
+            <p>Fast course listing and multi-step enrollment interface built with responsive design and form validation.</p>
+            <span class="tag">React</span>
+            <span class="tag">REST API</span>
+            <span class="tag">Accessibility</span>
+          </article>
+          <article class="card">
+            <h3>Service Booking Web App</h3>
+            <p>Mobile-first service booking interface engineered for smooth cross-device usability and clear user flows.</p>
+            <span class="tag">Responsive UI</span>
+            <span class="tag">CSS Grid</span>
+            <span class="tag">JavaScript</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <h2>Core Technologies</h2>
+        <ul class="skills-list">
+          <li>HTML5 &amp; Semantic Markup</li>
+          <li>CSS3, Flexbox &amp; CSS Grid</li>
+          <li>JavaScript (ES6+) &amp; TypeScript</li>
+          <li>React &amp; Responsive Design</li>
+          <li>Git, GitHub &amp; GitHub Pages</li>
+          <li>Web Accessibility (WCAG)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <h2>Contact</h2>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" required placeholder="Write your message..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </section>
   </main>
 
-  <button id="back-to-top" class="btn" type="button">↑ Top</button>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Dipali Adkine. Hosted on GitHub Pages.</p>
+    </div>
+  </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
